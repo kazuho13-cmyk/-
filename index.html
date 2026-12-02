@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sales Flow | 売上管理</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#dashboard"><span class="brand-mark">S</span><span>Sales Flow</span></a>
+        <p class="nav-caption">メインメニュー</p>
+        <nav id="primary-nav" class="nav-list">
+          <a href="#dashboard" data-page="dashboard" class="nav-item active"><span>⌘</span>ダッシュボード</a>
+          <a href="#customers" data-page="customers" class="nav-item"><span>♙</span>取引先</a>
+          <a href="#products" data-page="products" class="nav-item"><span>◇</span>商材</a>
+          <a href="#deals" data-page="deals" class="nav-item"><span>↗</span>案件</a>
+          <a href="#orders" data-page="orders" class="nav-item"><span>▣</span>受注</a>
+          <a href="#invoices" data-page="invoices" class="nav-item"><span>▤</span>請求・入金</a>
+          <a href="#reports" data-page="reports" class="nav-item"><span>▥</span>レポート</a>
+        </nav>
+        <div class="sidebar-bottom"><a href="#settings" data-page="settings" class="nav-item"><span>⚙</span>設定</a><button class="help-link">？ ヘルプセンター</button></div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar"><button id="menu-button" class="icon-button menu-button" aria-label="メニューを開く">☰</button><div class="crumb">ワークスペース <span>/</span> <b>営業本部</b></div><div class="topbar-actions"><button class="icon-button" aria-label="通知">♢<i></i></button><button class="avatar" aria-label="ユーザーメニュー">KM</button></div></header>
+
+        <section id="dashboard" class="page active">
+          <div class="page-heading"><div><p class="eyebrow">OVERVIEW</p><h1>おかえりなさい、かずほさん</h1><p class="subtitle">今日の売上状況を確認しましょう。</p></div><button class="primary-button" data-open-modal="deal">＋ 新しい案件</button></div>
+          <div class="kpi-grid">
+            <article class="kpi-card"><div class="kpi-label">今月の売上 <span class="kpi-icon teal">↗</span></div><div class="kpi-value">¥12,480,000</div><div class="kpi-delta positive">↗ 18.4% <span>先月比</span></div></article>
+            <article class="kpi-card"><div class="kpi-label">受注残 <span class="kpi-icon violet">◫</span></div><div class="kpi-value">¥8,240,000</div><div class="kpi-delta positive">↗ 6.2% <span>先月比</span></div></article>
+            <article class="kpi-card"><div class="kpi-label">今月の受注率 <span class="kpi-icon orange">◎</span></div><div class="kpi-value">72.4%</div><div class="kpi-delta positive">↗ 4.8pt <span>先月比</span></div></article>
+            <article class="kpi-card"><div class="kpi-label">未入金額 <span class="kpi-icon red">!</span></div><div class="kpi-value">¥1,350,000</div><div class="kpi-delta negative">↗ 2 件 <span>期限超過</span></div></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel chart-panel"><div class="panel-heading"><div><h2>売上推移</h2><p>日別の売上実績</p></div><div class="period-controls"><button class="period-button active">今月</button><button class="period-button">先月</button><button class="period-button">3ヶ月</button><button class="date-button">▣ 2026/12/01 - 12/31</button></div></div><div class="chart-wrap"><div class="y-labels"><span>¥15M</span><span>¥10M</span><span>¥5M</span><span>¥0</span></div><svg viewBox="0 0 760 260" preserveAspectRatio="none" role="img" aria-label="今月の売上推移グラフ"><defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#24b99a" stop-opacity=".25"/><stop offset="100%" stop-color="#24b99a" stop-opacity="0"/></linearGradient></defs><g class="grid-lines"><line x1="0" y1="20" x2="760" y2="20"/><line x1="0" y1="91" x2="760" y2="91"/><line x1="0" y1="162" x2="760" y2="162"/><line x1="0" y1="233" x2="760" y2="233"/></g><path d="M0 233 L0 215 L42 209 L84 214 L126 198 L168 203 L210 178 L252 190 L294 142 L336 162 L378 112 L420 128 L462 75 L504 105 L546 58 L588 85 L630 41 L672 88 L714 64 L760 77 L760 233Z" fill="url(#area)"/><path class="line" d="M0 215 L42 209 L84 214 L126 198 L168 203 L210 178 L252 190 L294 142 L336 162 L378 112 L420 128 L462 75 L504 105 L546 58 L588 85 L630 41 L672 88 L714 64 L760 77"/></svg><div class="x-labels"><span>12/01</span><span>12/08</span><span>12/15</span><span>12/22</span><span>12/31</span></div></div></article>
+            <article class="panel targets-panel"><div class="panel-heading"><div><h2>月次目標</h2><p>2026年12月</p></div><button class="more-button">•••</button></div><div class="donut"><div><b>83%</b><span>達成率</span></div></div><div class="target-summary"><span>実績 <b>¥12.48M</b></span><span>目標 <b>¥15.00M</b></span></div><div class="target-foot">あと <b>¥2,520,000</b> で達成</div></article>
+          </div>
+          <div class="bottom-grid"><article class="panel activity-panel"><div class="panel-heading"><div><h2>進行中の案件</h2><p>受注予定日が近い案件</p></div><a href="#deals" data-page="deals" class="text-link">すべて見る →</a></div><div id="deals-preview" class="compact-list"></div></article><article class="panel invoices-panel"><div class="panel-heading"><div><h2>要確認の請求</h2><p>支払期日が近いもの</p></div><a href="#invoices" data-page="invoices" class="text-link">すべて見る →</a></div><div id="invoices-preview" class="compact-list"></div></article></div>
+        </section>
+
+        <section id="customers" class="page"><div class="page-heading"><div><p class="eyebrow">CUSTOMERS</p><h1>取引先</h1><p class="subtitle">取引先情報と取引状況を管理します。</p></div><button class="primary-button" data-open-modal="customer">＋ 取引先を追加</button></div><div class="panel table-panel"><div class="table-toolbar"><label class="search"><span>⌕</span><input placeholder="取引先を検索" /></label><button class="filter-button">☷ 絞り込み</button></div><div id="customers-table"></div></div></section>
+        <section id="products" class="page"><div class="page-heading"><div><p class="eyebrow">PRODUCTS</p><h1>商材</h1><p class="subtitle">単価と提供中の商材を管理します。</p></div><button class="primary-button" data-open-modal="product">＋ 商材を追加</button></div><div class="panel table-panel"><div class="table-toolbar"><label class="search"><span>⌕</span><input placeholder="商材を検索" /></label></div><div id="products-table"></div></div></section>
+        <section id="deals" class="page"><div class="page-heading"><div><p class="eyebrow">DEALS</p><h1>案件</h1><p class="subtitle">営業案件の進捗と受注見込みを管理します。</p></div><button class="primary-button" data-open-modal="deal">＋ 新しい案件</button></div><div class="panel table-panel"><div class="table-toolbar"><label class="search"><span>⌕</span><input placeholder="案件を検索" /></label><button class="filter-button">確度 ▾</button><button class="filter-button">担当者 ▾</button></div><div id="deals-table"></div></div></section>
+        <section id="orders" class="page"><div class="page-heading"><div><p class="eyebrow">ORDERS</p><h1>受注</h1><p class="subtitle">確定した受注を管理します。</p></div><button class="primary-button" data-open-modal="order">＋ 受注を登録</button></div><div class="panel table-panel"><div class="table-toolbar"><label class="search"><span>⌕</span><input placeholder="受注を検索" /></label><button class="filter-button">今月 ▾</button></div><div id="orders-table"></div></div></section>
+        <section id="invoices" class="page"><div class="page-heading"><div><p class="eyebrow">INVOICES</p><h1>請求・入金</h1><p class="subtitle">請求の状況と入金消込を管理します。</p></div><button class="primary-button" data-open-modal="invoice">＋ 請求を作成</button></div><div class="panel table-panel"><div class="table-toolbar"><label class="search"><span>⌕</span><input placeholder="請求を検索" /></label><button class="filter-button">状態 ▾</button></div><div id="invoices-table"></div></div></section>
+        <section id="reports" class="page"><div class="page-heading"><div><p class="eyebrow">REPORTS</p><h1>レポート</h1><p class="subtitle">売上・案件のパフォーマンスを確認します。</p></div><button class="secondary-button" id="csv-button">↓ CSVを出力</button></div><div class="report-grid"><article class="panel report-card"><h3>担当者別売上</h3><div class="rank"><span>1</span><b>田中 美咲</b><em>¥4,280,000</em></div><div class="rank"><span>2</span><b>佐藤 健</b><em>¥3,940,000</em></div><div class="rank"><span>3</span><b>鈴木 遼</b><em>¥2,860,000</em></div></article><article class="panel report-card"><h3>商材別売上</h3><div class="bars"><p>Enterprise <i style="width:86%"></i><b>¥5.4M</b></p><p>Professional <i style="width:65%"></i><b>¥4.1M</b></p><p>Starter <i style="width:42%"></i><b>¥2.6M</b></p></div></article></div></section>
+        <section id="settings" class="page"><div class="page-heading"><div><p class="eyebrow">SETTINGS</p><h1>設定</h1><p class="subtitle">組織と売上計上の設定を変更します。</p></div></div><div class="panel settings-panel"><h2>組織情報</h2><label>組織名<input value="Sales Flow 株式会社" /></label><label>売上計上基準<select><option>受注日基準</option><option>入金日基準</option></select></label><button class="primary-button" id="save-settings">変更を保存</button></div></section>
+      </main>
+    </div>
+    <div id="modal" class="modal-backdrop" aria-hidden="true"><form class="modal"><button type="button" class="modal-close" aria-label="閉じる">×</button><h2 id="modal-title">新規登録</h2><p id="modal-description">情報を入力してください。</p><div id="modal-fields"></div><div class="modal-actions"><button type="button" class="secondary-button modal-close">キャンセル</button><button class="primary-button" type="submit">保存する</button></div></form></div>
+    <div id="toast" class="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
+
